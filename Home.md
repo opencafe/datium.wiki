@@ -38,8 +38,8 @@ Output => Farvardin 15, 1394 00:12:56
 
 This calendar output should be compatible with Iran and Afghanistan Shamsi calendar also should have output in Jalali calendar, this is output month in this 3 calenders.
 
-| Month number | Shamsi in Iran | Shamsi in Afghanistan | Season | gregorian
-|---|---|---|---|
+| Month number | Iran | Afghanistan | Season | gregorian
+|---|---|---|---|---|
 | 1 | Farvardin - فروردین | Haml - حمل | Spring | 21 March - 20 April |
 | 2 | Ordibehesht - ادیبهشت | Sawr - ثور | Spring | 21 April - 21 May |
 | 3 | khordad - خرداد | Jawza - جوزا | Spring | 22 May - 21 Jun |
