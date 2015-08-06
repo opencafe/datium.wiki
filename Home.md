@@ -2,9 +2,9 @@ What we need?
 
 Datium is calendar which is designed to be the responsible and smart about what we do with date and time, so we trying to create it step by step by this temporary wiki. this document is not for who want just use datium as a library, it's just for developers on this project.
 
-# add()
+# add() and sub()
 
- This method is for add some date/time to created date object, you can add date/time by following structure.
+ This method is for add or sub some date/time to created date object, you can add or sub date/time by following structure.
 
 | parameter | example |
 |---|---|
@@ -20,20 +20,108 @@ Datium is calendar which is designed to be the responsible and smart about what 
 ## example
 
 ```js
-Datium::now()->add('1 day')->get(); // if now is Farvardin 13, 1394 00:12:56
+Datium::now()->add('1 day')->get(); // if now is Farvardin 14, 1394 00:12:56
+Datium::now()->sub('1 day')->get(); // if now is Farvardin 14, 1394 00:12:56
 ```
 
 Then the output should be something be equal with this.
 
 ```js
 Output => Farvardin 15, 1394 00:12:56
+Output => Farvardin 13, 1394 00:12:56
 ```
 
-
-# sub()
-
-
 # get()
+This method 'll output the value as some types with can injected to parameters of this method.
+
+## Default
+This is default ```get()``` method output this is simple shamsi calendar with iran format.
+
+```js
+Datium::now()->get(); //ouput -> Farvardin 14, 1394 00:12:56
+```
+
+# Logical functions
+This methods help developer to do some functionality on his code.
+
+## Leap year
+Leap should be independent class and be used in main datium class, this class can work with leap year.
+
+| method | description | output |
+|---|---|---|
+| isLeapYear() | Determine if current year is leap year | boolean
+| nextLeapYear() | Determine when is next leap year | date/time |
+| lastLeapYaer() | Determine when was last leap year | date/time |
+
+### Example
+
+```js
+Datium::now()->isLeapYear(); //output -> True or False
+Datium::now()->nextLeapYear()->get(); //output -> 1396
+Datium::now()->lastLeapYear()->get(); //output -> 1392
+```
+
+# Holiday and weekend
+There is some functions to determine when is weekend and when is holiday in iran, afghanistan, arabic counties and general world events, this class should be a independent class and called in main datium class.
+
+## isWeekend()
+Specify is today weekend or not.
+
+```js
+Datium::now()->isWeekend(); //output -> True or False
+```
+
+## nextWeekend()
+Specify When is next weekend.
+
+```js
+Datium::now()->nextWeekend()->get();
+```
+
+## lastWeekend()
+Specify When was last weekend.
+
+```js
+Datium::now()->lastWeekend()->get();
+```
+
+## isHoliday()
+Specify is today holiday or not.
+
+```js
+Datium::now()->isHoliday(); //output -> True or False
+```
+
+## nextHoliday()
+Specify When is next holiday.
+
+```js
+Datium::now()->nextHoliday()->get();
+```
+
+## lastHoliday()
+Specify When was last holiday.
+
+```js
+Datium::now()->lastHoliday()->get();
+```
+
+## holidayName()
+Specify what is holiday name with specific parameters.
+
+| number | name | description |
+|---|---|---|
+| 1 | iran | - |
+| 2 | afghanistan | - |
+| 3 | islam | islamic events |
+| 4 | zartousht | zartoustian events |
+| 5 | jodism | jodi events |
+| 6 | global | international events |
+
+
+```js
+Datium::now()->holidayName('iran'); //output string -> nowrooz
+```
 
 # Calendar type
 
